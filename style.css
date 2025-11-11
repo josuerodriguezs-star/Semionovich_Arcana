@@ -1,0 +1,131 @@
+/* ---------------------------------- */
+/* CSS: Estilo 16-Bit y Arcade */
+/* ---------------------------------- */
+body {
+    background-color: #000000;
+    color: #FFFFFF;
+    font-family: 'Monospace', 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+/* Contenedor principal del juego (simula la pantalla del arcade) */
+.arcade-screen {
+    width: 90%;
+    max-width: 800px;
+    height: 500px;
+    background-color: #1a1a1a;
+    border: 8px solid #8B0000; /* Borde rojo oscuro tipo gabinete */
+    box-shadow: 0 0 20px #FFD700; /* Resplandor dorado */
+    position: relative;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Estilo de la imagen del Mago Semionovich */
+.semionovich-img {
+    position: absolute;
+    bottom: 20px; /* Alineado con la parte inferior */
+    left: 20px;
+    width: 150px; /* Tamaño aumentado para más presencia */
+    image-rendering: pixelated;
+}
+
+/* Contenedor de diálogos */
+.dialog-box {
+    background-color: #333366; /* Azul oscuro retro */
+    border: 4px solid #FFFFFF;
+    color: #E0E0E0;
+    padding: 15px;
+    position: absolute;
+    bottom: 20px;
+    left: 180px; /* Espacio para la imagen del mago */
+    right: 20px;
+    min-height: 80px;
+    font-size: 1.1em;
+    line-height: 1.4;
+    box-shadow: inset 0 0 10px #00FFFF; /* Brillo cian */
+    cursor: pointer; /* Indica que es clickeable para avanzar */
+}
+
+/* Titulo estilo Arcade */
+h1 {
+    color: #FF00FF; /* Rosa eléctrico */
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px #00FFFF;
+    font-size: 2.5em;
+}
+
+/* Contenedor de información de fondo (Reglas) */
+.info-panel {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40%;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #00FF00;
+    color: #00FF00; /* Verde brillante */
+    max-height: 350px;
+    overflow-y: auto;
+    font-size: 0.9em;
+}
+
+.info-panel h3 {
+    margin-top: 0;
+    border-bottom: 1px dashed #00FF00;
+    padding-bottom: 5px;
+}
+
+/* Botón de acción al final */
+.action-button {
+    display: none;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #FFD700;
+    color: #000000;
+    border: 3px solid #FFFFFF;
+    font-family: 'Monospace', monospace;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.1s;
+    text-decoration: none;
+    text-align: center;
+}
+
+.action-button:hover {
+    background-color: #FFA500;
+}
+
+/* Estilo para el nombre del narrador */
+.narrator {
+    color: #FFD700;
+    font-weight: bold;
+}
+
+/* Indicador para hacer clic */
+.click-indicator {
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 15px solid #FFD700; /* Triángulo amarillo */
+    animation: blink 1s infinite;
+    display: none; /* Oculto por defecto */
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
